@@ -1,0 +1,142 @@
+program KonversiMataUang
+
+kamus
+    kursUSD, kursIDR, kursJPY, kursEUR, kursSGD : real
+    kursMYR, kursGBP, kursKRW, kursAUD : real
+    asal, tujuan : integer
+    jumlah, hasil : real
+    rateAsal, rateTujuan : real
+    simbolAsal, simbolTujuan : string
+    bulat, sisa, lembar100rb, lembar50rb : integer
+    lagi : string
+
+algoritma
+     //patokan 1 USD 
+    kursUSD <- 1.0
+    kursIDR <- 18407.0
+    kursJPY <- 161.0
+    kursEUR <- 0.93
+    kursSGD <- 1.30
+    kursMYR <- 4.17
+    kursGBP <- 0.77
+    kursKRW <- 1327.0
+    kursAUD <- 1.53
+
+    while true do
+        output("=== KONVERSI MATA UANG ===")
+        output("1. USD")
+        output("2. IDR")
+        output("3. JPY")
+        output("4. EUR")
+        output("5. SGD")
+        output("6. MYR")
+        output("7. GBP")
+        output("8. KRW")
+        output("9. AUD")
+        output("0. Keluar")
+
+        output("Pilih mata uang ASAL (0-9): ")
+        input(asal)
+        if asal = 0 then
+            output("Selesai.")
+            break
+        endif
+
+        if asal < 0 or asal > 9 then
+            output("Pilihan asal tidak valid!")
+            continue
+        endif
+
+        output("Pilih mata uang TUJUAN (1-9): ")
+        input(tujuan)
+        if tujuan < 0 or tujuan > 9 then
+            output("Pilihan tujuan tidak valid!")
+            continue
+        endif
+
+        output("Masukkan jumlah uang: ")
+        input(jumlah)
+
+        //tentukan kurs dan simbol mata uang asal
+        if asal = 1 then
+            rateAsal <- kursUSD
+            simbolAsal <- "$"
+        else if asal = 2 then
+            rateAsal <- kursIDR
+            simbolAsal <- "Rp"
+        else if asal = 3 then
+            rateAsal <- kursJPY
+            simbolAsal <- "¥"
+        else if asal = 4 then
+            rateAsal <- kursEUR
+            simbolAsal <- "€"
+        else if asal = 5 then
+            rateAsal <- kursSGD
+            simbolAsal <- "S$"
+        else if asal = 6 then
+            rateAsal <- kursMYR
+            simbolAsal <- "RM"
+        else if asal = 7 then
+            rateAsal <- kursGBP
+            simbolAsal <- "£"
+        else if asal = 8 then
+            rateAsal <- kursKRW
+            simbolAsal <- "₩"
+        else if asal = 9 then
+            rateAsal <- kursAUD
+            simbolAsal <- "A$"
+        endif
+
+        //tentukan kurs dan simbol mata uang tujuan
+        if tujuan = 1 then
+            rateTujuan <- kursUSD
+            simbolTujuan <- "$"
+        else if tujuan = 2 then
+            rateTujuan <- kursIDR
+            simbolTujuan <- "Rp"
+        else if tujuan = 3 then
+            rateTujuan <- kursJPY
+            simbolTujuan <- "¥"
+        else if tujuan = 4 then
+            rateTujuan <- kursEUR
+            simbolTujuan <- "€"
+        else if tujuan = 5 then
+            rateTujuan <- kursSGD
+            simbolTujuan <- "S$"
+        else if tujuan = 6 then
+            rateTujuan <- kursMYR
+            simbolTujuan <- "RM"
+        else if tujuan = 7 then
+            rateTujuan <- kursGBP
+            simbolTujuan <- "£"
+        else if tujuan = 8 then
+            rateTujuan <- kursKRW
+            simbolTujuan <- "₩"
+        else if tujuan = 9 then
+            rateTujuan <- kursAUD
+            simbolTujuan <- "A$"
+        endif
+
+        hasil <- (jumlah / rateAsal) * rateTujuan
+        output("Hasil konversi: ", simbolAsal, jumlah, " = ", simbolTujuan, hasil)
+
+        //hitung pecahan jika tujuannya IDR
+        if tujuan = 2 then
+            bulat <- integer(hasil)
+            lembar100rb <- bulat div 100000
+            sisa <- bulat mod 100000
+
+            lembar50rb <- sisa div 50000
+            sisa <- sisa mod 50000
+
+            output("Pecahan Rupiah: ", lembar100rb, " lembar 100rb, ", lembar50rb, " lembar 50rb (sisa Rp ", sisa, ")")
+        endif
+
+        output("Apakah anda ingin melakukan konversi lagi? (y/n): ")
+        input(lagi)
+        if lagi != "y" and lagi != "Y" then
+            output("Selesai.")
+            break
+        endif
+    endwhile
+endprogram
