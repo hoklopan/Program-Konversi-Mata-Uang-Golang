@@ -1,0 +1,110 @@
+startprogram
+kamus
+  kursUSD, kursIDR, kursEUR, kursSGD, kursAUD : real
+  asal, tujuan : integer
+  jumlah, hasil : real
+  rateAsal, rateTujuan : real
+  simbolAsal, simbolTujuan : string
+  bulat, sisa, lembar100rb, lembar50rb : integer
+  lagi : string
+  lanjut : boolean
+
+algoritma
+  // patokan 1 USD 
+  kursUSD = 1.0
+  kursIDR = 18407.0
+  kursEUR = 0.93
+  kursSGD = 1.30
+  kursAUD = 1.53
+
+  lanjut = true
+  while lanjut do
+    output("=== KONVERSI MATA UANG ===")
+    output("1. USD")
+    output("2. IDR")
+    output("3. EUR")
+    output("4. SGD")
+    output("5. AUD")
+    output("0. Keluar")
+    output("Pilih mata uang ASAL (0-5): ")
+    input(asal)
+
+    if asal == 0 then
+      lanjut = false
+    else if asal < 1 or asal > 5 then
+      output("Pilihan asal tidak valid!")
+    else
+      output("Pilih mata uang TUJUAN (1-5): ")
+      input(tujuan)
+
+      if tujuan < 1 or tujuan > 5 then
+        output("Pilihan tujuan tidak valid!")
+      else if tujuan == asal then
+        output("Mata uang asal dan tujuan tidak boleh sama!")
+      else
+        output("Masukkan jumlah uang: ")
+        input(jumlah)
+
+        if jumlah <= 0 then
+          output("Jumlah uang harus lebih besar dari 0!")
+        else
+          // menentukan kurs dan simbol asal
+          if asal == 1 then
+            rateAsal = kursUSD
+            simbolAsal = "$"
+          else if asal == 2 then
+            rateAsal = kursIDR
+            simbolAsal = "Rp"
+          else if asal == 3 then
+            rateAsal = kursEUR
+            simbolAsal = "€"
+          else if asal == 4 then
+            rateAsal = kursSGD
+            simbolAsal = "S$"
+          else
+            rateAsal = kursAUD
+            simbolAsal = "A$"
+          endif
+
+          // menentukan kurs dan simbol tujuan
+          if tujuan == 1 then
+            rateTujuan = kursUSD
+            simbolTujuan = "$"
+          else if tujuan == 2 then
+            rateTujuan = kursIDR
+            simbolTujuan = "Rp"
+          else if tujuan == 3 then
+            rateTujuan = kursEUR
+            simbolTujuan = "€"
+          else if tujuan == 4 then
+            rateTujuan = kursSGD
+            simbolTujuan = "S$"
+          else
+            rateTujuan = kursAUD
+            simbolTujuan = "A$"
+          endif
+
+          hasil = (jumlah / rateAsal) * rateTujuan
+          output("Hasil konversi: ", simbolAsal, jumlah, " = ", simbolTujuan, hasil)
+
+          // buat tau berapa lembar yang didapat jika konversi ke IDR
+          if tujuan == 2 then
+            bulat = integer(hasil)
+            lembar100rb = bulat div 100000
+            sisa = bulat mod 100000
+            lembar50rb = sisa div 50000
+            sisa = sisa mod 50000
+            output("Pecahan Rupiah: ", lembar100rb, " lembar 100rb, ", lembar50rb, " lembar 50rb (sisa Rp ", sisa, ")")
+          endif
+
+          output("Apakah anda ingin melakukan konversi lagi? (y/n): ")
+          input(lagi)
+          if lagi != "y" and lagi != "Y" then
+            lanjut = false
+          endif
+        endif
+      endif
+    endif
+  endwhile
+  output("Selesai.")
+endprogram
